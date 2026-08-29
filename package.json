@@ -1,0 +1,46 @@
+{
+  "name": "tooltip-customizer",
+  "displayName": "Tooltip Customizer",
+  "version": "0.0.1",
+  "description": "A VS Code extension with customizable hover notes for symbols and snippets.",
+  "publisher": "niksharpkings",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tooltipCustomizer.editHoverNote",
+    "onLanguage:*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tooltipCustomizer.editHoverNote",
+        "title": "Tooltip Customizer: Add/Edit Hover Note"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://localhost:26831/Niksharpkings/Tooltip-customizer"
+  },
+  "keywords": [
+    "vscode-extension",
+    "hover",
+    "tooltip"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "@types/vscode": "^1.134.0",
+    "typescript": "^7.0.2"
+  }
+}
