@@ -1,44 +1,182 @@
 {
   "name": "tooltip-customizer",
-  "displayName": "Tooltip-customizer",
+  "displayName": "Tooltip Customizer",
   "description": "A VScode extension tooltip/hinter/snippets/hover-over that can be customized on the fly.",
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "publisher": "niksharpkings",
+  "licenses": [
+    {
+      "type": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "type": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Nikita Sharpio",
+  "galleryBanner": {
+    "color": "#C80000",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "directory": "Tooltip-customizer",
+    "url": "https://github.com/Niksharpkings/Tooltip-customizer",
+    "branch": "main"
+  },
   "engines": {
-    "vscode": "^1.134.0"
+    "vscode": "^1.134.0",
+    "node": ">=26.8.1"
   },
   "categories": [
-    "Other"
+    "Programming Languages", "Snippets", "Linters", "Keymaps", "Visualization", "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onCommand:tooltipCustomizer.editHoverNote",
+    "onCommand:tooltipCustomizer.clearHoverNotes"
+  ],
   "main": "./out/extension.js",
   "contributes": {
+    "configuration": {
+      "title": "Tooltip Customizer",
+      "properties": {
+        "tooltipCustomizer.userNotes": {
+          "type": "object",
+          "default": {},
+          "description": "Notes that apply to matching words in every workspace for this VS Code user."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tooltipCustomizer",
+          "title": "Tooltip Notes",
+          "icon": "./1788163662976.png"
+        }
+      ]
+    },
+    "views": {
+      "tooltipCustomizer": [
+        {
+          "id": "tooltipCustomizer.notes",
+          "name": "Notes",
+          "icon": "./1788163662976.png"
+        }
+      ]
+    },
     "commands": [
       {
-        "command": "tooltip-customizer.helloWorld",
-        "title": "Hello World"
+        "command": "tooltipCustomizer.editHoverNote",
+        "title": "Tooltip Customizer: Add/Edit Hover Note",
+        "category": "Tooltip Customizer",
+        "icon": "$(note)"
+      },
+      {
+        "command": "tooltipCustomizer.addNote",
+        "title": "Add Note",
+        "category": "Tooltip Customizer",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tooltipCustomizer.editNote",
+        "title": "Edit Note",
+        "category": "Tooltip Customizer",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "tooltipCustomizer.deleteNote",
+        "title": "Delete Note",
+        "category": "Tooltip Customizer",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tooltipCustomizer.clearHoverNotes",
+        "title": "Tooltip Customizer: Clear All Hover Notes",
+        "category": "Tooltip Customizer",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tooltipCustomizer.editHoverNote",
+          "when": "editorTextFocus",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tooltipCustomizer.editHoverNote",
+          "when": "editorTextFocus",
+          "group": "1_modification@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tooltipCustomizer.editHoverNote"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "tooltipCustomizer.addNote",
+          "when": "view == tooltipCustomizer.notes",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tooltipCustomizer.addNote",
+          "when": "view == tooltipCustomizer.notes && viewItem == tooltipCustomizer.scope",
+          "group": "inline"
+        },
+        {
+          "command": "tooltipCustomizer.editNote",
+          "when": "view == tooltipCustomizer.notes && viewItem == tooltipCustomizer.note",
+          "group": "inline"
+        },
+        {
+          "command": "tooltipCustomizer.deleteNote",
+          "when": "view == tooltipCustomizer.notes && viewItem == tooltipCustomizer.note",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tooltipCustomizer.editHoverNote",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus"
       }
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "watch": "tsc -w",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "vscode:uninstall": "node ./out/test/extension.test.js"
   },
   "devDependencies": {
-    "@types/vscode": "^1.134.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
-    "typescript": "^6.0.3",
+    "@types/node": "26.4.0",
+    "@types/vscode": "^1.134.0",
     "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
+    "@vscode/test-electron": "^3.1.0",
+    "eslint": "^10.9.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.68.0"
   },
   "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
+    "diff": "^9.0.0",
+    "serialize-javascript": "^7.1.1"
   }
 }
+
