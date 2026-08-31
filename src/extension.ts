@@ -108,7 +108,12 @@ export function activate(context: vscode.ExtensionContext): void {
             await addNote(context, notesByScope, selectedScope, symbol.trim(), note);
             treeDataProvider.refresh();
         }),
-        vscode.commands.registerCommand(EDIT_NOTE_COMMAND_ID, async (reference: NoteReference) => {
+        vscode.commands.registerCommand(EDIT_NOTE_COMMAND_ID, async (reference?: NoteReference) => {
+            if (!reference) {
+                vscode.window.showInformationMessage('Select a note in the Tooltip Notes view or a hover tooltip to edit it.');
+                return;
+            }
+
             const note = notesByScope[reference.scope][reference.key]?.[reference.index];
             if (note === undefined) {
                 return;
@@ -123,7 +128,12 @@ export function activate(context: vscode.ExtensionContext): void {
             await persistNotes(context, reference.scope, notesByScope[reference.scope]);
             treeDataProvider.refresh();
         }),
-        vscode.commands.registerCommand(DELETE_NOTE_COMMAND_ID, async (reference: NoteReference) => {
+        vscode.commands.registerCommand(DELETE_NOTE_COMMAND_ID, async (reference?: NoteReference) => {
+            if (!reference) {
+                vscode.window.showInformationMessage('Select a note in the Tooltip Notes view or a hover tooltip to delete it.');
+                return;
+            }
+
             const notes = notesByScope[reference.scope][reference.key];
             if (!notes?.[reference.index]) {
                 return;
