@@ -108,7 +108,8 @@ export function activate(context: vscode.ExtensionContext): void {
             await addNote(context, notesByScope, selectedScope, symbol.trim(), note);
             treeDataProvider.refresh();
         }),
-        vscode.commands.registerCommand(EDIT_NOTE_COMMAND_ID, async (reference?: NoteReference) => {
+        vscode.commands.registerCommand(EDIT_NOTE_COMMAND_ID, async (input?: NoteReference | vscode.TreeItem) => {
+            const reference = resolveNoteReference(input);
             if (!reference) {
                 vscode.window.showInformationMessage('Select a note in the Tooltip Notes view or a hover tooltip to edit it.');
                 return;
@@ -128,7 +129,8 @@ export function activate(context: vscode.ExtensionContext): void {
             await persistNotes(context, reference.scope, notesByScope[reference.scope]);
             treeDataProvider.refresh();
         }),
-        vscode.commands.registerCommand(DELETE_NOTE_COMMAND_ID, async (reference?: NoteReference) => {
+        vscode.commands.registerCommand(DELETE_NOTE_COMMAND_ID, async (input?: NoteReference | vscode.TreeItem) => {
+            const reference = resolveNoteReference(input);
             if (!reference) {
                 vscode.window.showInformationMessage('Select a note in the Tooltip Notes view or a hover tooltip to delete it.');
                 return;
@@ -232,6 +234,26 @@ export function activate(context: vscode.ExtensionContext): void {
             }
         )
     );
+}
+
+// Note tree items bind their NoteReference as a `command.arguments` entry so that clicking the
+// item's label opens the editor. VS Code's `view/item/context` menu (used for the inline
+// edit/delete icons) instead invokes the command with the raw TreeItem, so we accept either shape
+// and recover the reference from the item's bound command when necessary.
+function resolveNoteReference(input?: NoteReference | vscode.TreeItem): NoteReference | undefined {
+    if (!input) {
+        return undefined;
+    }
+    if (isNoteReference(input)) {
+        return input;
+    }
+
+    const boundArgument = (input as vscode.TreeItem).command?.arguments?.[0];
+    return isNoteReference(boundArgument) ? boundArgument : undefined;
+}
+
+function isNoteReference(value: unknown): value is NoteReference {
+    return typeof value === 'object' && value !== null && 'scope' in value && 'key' in value && 'index' in value;
 }
 
 function getTarget(resourceOrSymbol?: vscode.Uri | string, range?: vscode.Range): NoteTarget | undefined {
