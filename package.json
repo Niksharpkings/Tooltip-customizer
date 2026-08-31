@@ -3,7 +3,7 @@
   "displayName": "Tooltip Customizer",
   "description": "A VScode extension tooltip/hinter/snippets/hover-over that can be customized on the fly.",
   "version": "0.0.3",
-  "publisher": "Tooltip-customizer",
+  "publisher": "niksharpkings",
   "licenses": [
     {
       "type": "MIT",
