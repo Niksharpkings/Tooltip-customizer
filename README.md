@@ -1,14 +1,25 @@
 # Tooltip-customizer
 
+Version 0.0.3
+
 A VS Code extension tooltip/hinter/hover-over that can be customized on the fly. Easy way to leave a custom note on every time you hover over a word.
 Todo: Side menu history (with edits), leave a note on context menu (intellisence), and local and global hover notes
 
 ![1788160915145.png](./1788160915145.png)
- ![1788160980024.png](./1788160980024.png)
+![1788160980024.png](./1788160980024.png)
 
- ![1788161233553.png](./1788161233553.png)
+![1788161233553.png](./1788161233553.png)
 
- ![1788161267012.png](./1788161267012.png)
+![1788161267012.png](./1788161267012.png)
+
+### Added new feature:
+
+Previously:
+
+![1788171415572.png](./1788171415572.png)
+Updated v0.0.3 to
+ ![1788171750224.png](./1788171750224.png)
+
 
 ## What it does
 
@@ -32,7 +43,7 @@ You can also run the command palette action:
 
 1. Side menu history (with edits),
 2. Leave a note on context menu (intellisence),
-3. Local and global hover notes
+3. Add a timestamp to and see what folder it came from originally.
 
 ## Development
 
@@ -48,7 +59,7 @@ None
 ## Extension Settings
 
 * `Tooltipcustomizer.editHoverNote`: "enable" or "disable"
-*  ![1788163662976.png](./1788163662976.png)
+* ![1788163662976.png](./1788163662976.png)
 * Keybind Ctrl+Alt+N
 * ![1788162165366.png](./1788162165366.png)
 

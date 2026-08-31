@@ -43,19 +43,19 @@ class NotesTreeDataProvider implements vscode.TreeDataProvider<vscode.TreeItem>,
         return item;                                      // Return the tree item as-is.
     }
 
-    getChildren(scopeItem?: vscode.TreeItem): vscode.TreeItem[] {
-        if (!scopeItem) {
-            const scopes: NoteScope[] = ['local', 'workspace', 'user', 'global'];
-            return scopes.map((scope) => {
-                const item = new vscode.TreeItem(scopeLabel(scope), vscode.TreeItemCollapsibleState.Expanded);
-                item.id = scope;
-                item.contextValue = 'tooltipCustomizer.scope';
-                return item;
+    getChildren(scopeItem?: vscode.TreeItem): vscode.TreeItem[] { // Returns the child tree items for the given scope item, or top-level scopes if no item is provided.
+        if (!scopeItem) { // If no scope item is provided, return the top-level scope items.
+            const scopes: NoteScope[] = ['local', 'workspace', 'user', 'global']; // Define the top-level scopes.
+            return scopes.map((scope) => { // Create a tree item for each top-level scope.
+                const item = new vscode.TreeItem(scopeLabel(scope), vscode.TreeItemCollapsibleState.Expanded); // Create a tree item for the scope with an expanded state.
+                item.id = scope; // Set the ID of the tree item to the scope.
+                item.contextValue = 'tooltipCustomizer.scope'; // Set the context value to identify this item as a scope.
+                return item; // Return the tree item for the scope.
             });
         }
 
-        const scope = scopeItem.id as NoteScope;
-        return Object.entries(this.getNotes(scope)).flatMap(([target, notes]) =>
+        const scope = scopeItem.id as NoteScope; // Get the scope from the ID of the scope item.
+        return Object.entries(this.getNotes(scope)).flatMap(([target, notes]) => // For each target and its associated notes in the scope, create tree items for the notes.
             notes.map((note, index) => {
                 const item = new vscode.TreeItem(
                     `${displayTarget(scope, target)}: ${note}`,
@@ -293,7 +293,8 @@ function createNoteLinks(notes: Array<{ note: string; reference: NoteReference }
         const argument = encodeURIComponent(JSON.stringify(reference));
         const editLink = `[Edit](command:${EDIT_NOTE_COMMAND_ID}?${argument})`;
         const deleteLink = `[Delete](command:${DELETE_NOTE_COMMAND_ID}?${argument})`;
-        return `- ${escapeMarkdown(note)} (${editLink} | ${deleteLink})`;
+        const scope = scopeLabel(reference.scope);
+        return `- ${escapeMarkdown(note)} (${editLink} / ${deleteLink}) - [${scope}]`;
     }).join('\n') + '\n\n';
 }
 
