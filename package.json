@@ -2,7 +2,7 @@
   "name": "tooltip-customizer",
   "displayName": "Tooltip Customizer",
   "description": "A VS Code extension to customize hover tooltips, notes, definitions, and snippets on the fly.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "niksharpkings",
   "author": "Nikita \"Nik\" Sharpio",
   "homepage": "https://niksharkings.github.io",

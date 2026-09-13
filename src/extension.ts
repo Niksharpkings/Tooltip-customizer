@@ -1,6 +1,6 @@
 // Author: Nikita "Nik" Sharpio
 // Description: VS Code extension for customizing tooltips with notes.
-// Version: 0.0.3
+// Version: 0.1.1
 // License: Apache 2.0 (https://opensource.org/licenses/Apache-2.0), MIT (https://opensource.org/licenses/Apache-2.0, https://opensource.org/licenses/MIT)
 // Repository: https://github.com/Niksharpkings/Tooltip-customizer
 // Keywords: VS Code, tooltip, notes, customization, hover
