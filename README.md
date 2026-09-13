@@ -50,6 +50,7 @@ You can also run the command palette action:
 ```bash
 npm install
 npm run compile
+npm run build
 ```
 
 ## Requirements
@@ -58,10 +59,15 @@ None
 
 ## Extension Settings
 
-* `Tooltipcustomizer.editHoverNote`: "enable" or "disable"
-* ![1788163662976.png](./1788163662976.png)
-* Keybind Ctrl+Alt+N
-* ![1788162165366.png](./1788162165366.png)
+* `tooltipCustomizer.userNotes`: Dictionary of user-scoped notes synchronized across all workspaces for this user.
+* Keybind: `Ctrl+Alt+N` (`Cmd+Alt+N` on macOS) to add or edit hover notes for the word at cursor.
+
+## Scopes Supported
+
+- **Workspace Local**: Note applies only at the current file and line in the current workspace.
+- **Workspace Global**: Note applies to every matching word in the current workspace.
+- **User**: Note applies to matching words across all workspaces for your user profile.
+- **Global**: Note applies across this VS Code extension profile.
 
 ## Known Issues
 
@@ -80,5 +86,10 @@ Initial release of extension
 Fixed issue #.
 
 ### v0.0.3
+- first success
+
+### v0.0.4 
+- major update to the extension file and package to run smoother.
+
 
 Made it work,
